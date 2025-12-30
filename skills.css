@@ -1,0 +1,143 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Playfair Display", serif;
+  background-color: #38363a; /* dark grey background */
+  color: #f5f1f1;
+}
+
+.page-wrapper {
+  min-height: 100vh;
+}
+
+/* Top navigation */
+.top-bar {
+  padding-top: 20px;
+}
+
+.nav-links {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+}
+
+.nav-link {
+  text-decoration: none;
+  color: #f5f1f1;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.nav-link.active {
+  text-decoration: underline;
+}
+
+/* Skills heading */
+.skills-section {
+  text-align: center;
+  margin-top: 40px;
+}
+
+.skills-title {
+  font-size: 54px;
+  font-weight: 700;
+  color: #f5f1f1;
+  margin-bottom: 40px;
+}
+
+/* Grid of skills */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  row-gap: 60px;
+  column-gap: 40px;
+  justify-items: center;
+  padding: 0 60px 60px;
+}
+
+/* Second row only has 3 cards, so center them using grid-auto-flow */
+.skills-grid .skill-card:nth-child(n+5) {
+  grid-column: span 1;
+}
+
+/* Skill card */
+.skill-card {
+  background-color: #4a4145; /* card background */
+  width: 180px;
+  height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 10px 22px;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
+}
+
+.skill-icon {
+  background-color: #d1c3c7; /* inner light box behind icon */
+  width: 150px;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.skill-icon img {
+  max-width: 90%;
+  max-height: 90%;
+  display: block;
+}
+
+.skill-name {
+  font-size: 20px;
+  font-weight: 700;
+  color: #f5f1f1;
+}
+
+/* Simple responsiveness for smaller screens */
+@media (max-width: 900px) {
+  .skills-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 650px) {
+  .skills-grid {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 0 20px 40px;
+  }
+
+  .nav-links {
+    gap: 20px;
+  }
+
+  .nav-link {
+    font-size: 18px;
+  }
+}
+/* Navbar scroll effect */
+.top-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+/* When scrolled */
+.top-bar.scrolled {
+  background-color: rgba(0, 0, 0, 0.85);
+  padding: 12px 40px;
+}
+
+/* Text color change on scroll */
+.top-bar.scrolled .logo,
+.top-bar.scrolled .nav-link {
+  color: #ffffff;
+}
+html {
+  scroll-behavior: smooth;
+}
